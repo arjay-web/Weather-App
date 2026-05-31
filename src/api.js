@@ -6,28 +6,34 @@ export async function fetchWeather(location) {
     );
 
     if (!response.ok) {
-      throw new Error('API request failed');
+      throw new Error(`API request failed with the status: ${response.status}`);
     }
 
     const data = await response.json();
-    const currentConditions = data.currentConditions;
 
+    const currentConditions = data.currentConditions;
     const temperature = currentConditions.temp;
     const feelslike = currentConditions.feelslike;
     const conditions = currentConditions.conditions;
     const icon = currentConditions.icon;
-    const address = data.address;
-
+    const humidity = currentConditions.humidity;
+    const uvindex = currentConditions.uvindex;
+    const windspeed = currentConditions.windspeed;
+    const address = data.resolvedAddress;
     return {
       temperature,
       feelslike,
       conditions,
       icon,
+      humidity,
+      uvindex,
+      windspeed,
       address,
     };
   } catch (err) {
     console.error('Something went wrong:', err);
+    throw err;
   }
 }
 
-fetchWeather('tads');
+fetchWeather('darasa');
