@@ -35,5 +35,3 @@ export async function fetchWeather(location) {
     throw err;
   }
 }
-
-fetchWeather('darasa');

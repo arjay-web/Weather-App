@@ -1,4 +1,3 @@
-import './api.js';
 import { fetchWeather } from './api.js';
 
 export async function getWeather(location) {
@@ -9,7 +8,7 @@ export async function getWeather(location) {
     feelslike: data.feelslike,
     conditions: data.conditions,
     icon: data.icon,
-    humidty: data.humidity,
+    humidity: data.humidity,
     uvindex: data.uvindex,
     windspeed: data.windspeed,
     address: data.address,
