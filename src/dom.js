@@ -1,3 +1,5 @@
+import { weatherIconMap } from './icon.js';
+
 const search = document.querySelector('#search-btn');
 const input = document.querySelector('#location');
 const content = document.querySelector('.content');
@@ -9,7 +11,7 @@ export function onSearch(callback) {
   });
 }
 
-export function renderWeather(weather) {
+export function renderWeather(weather, weatherGif) {
   content.textContent = '';
   const weatherData = document.createElement('div');
   weatherData.classList.add('weather-data');
@@ -21,6 +23,10 @@ export function renderWeather(weather) {
   const temperatureEl = document.createElement('h1');
   temperatureEl.classList.add('temperature');
   temperatureEl.textContent = `${weather.temperature} °C`;
+
+  const iconEl = document.createElement('i');
+  const iconClass = weatherIconMap[weather.icon] || 'ti ti-cloud';
+  iconEl.classList.add('weather-main-icon', ...iconClass.split(' '));
 
   const conditionsEl = document.createElement('p');
   conditionsEl.classList.add('conditions');
@@ -70,11 +76,58 @@ export function renderWeather(weather) {
   windItem.append(windLabel, windValue);
   uvItem.append(uvLabel, uvValue);
   weatherDetails.append(feelslikeItem, humidtyItem, windItem, uvItem);
-  weatherData.append(addressEl, temperatureEl, conditionsEl, weatherDetails);
-  content.appendChild(weatherData);
+  weatherData.append(
+    addressEl,
+    temperatureEl,
+    iconEl,
+    conditionsEl,
+    weatherDetails
+  );
+
+  const img = document.createElement('img');
+  img.classList.add('gifWeather');
+  img.src = weatherGif;
+
+  const gifContainer = document.createElement('div');
+  gifContainer.classList.add('gifContainer');
+
+  gifContainer.append(img);
+
+  content.append(weatherData, gifContainer);
 }
 
-export function renderError(err) {
+export function renderError(message) {
   content.textContent = '';
-  content.textContent = err;
+
+  const errorBox = document.createElement('div');
+  errorBox.classList.add('error-box');
+
+  errorBox.textContent = message;
+
+  content.appendChild(errorBox);
+}
+
+export function renderLoading() {
+  content.textContent = '';
+
+  const skeleton = document.createElement('div');
+  skeleton.classList.add('weather-data', 'skeleton');
+
+  skeleton.innerHTML = `
+  <div class="address skeleton-address"></div>
+
+  <div class="temperature skeleton-temp"></div>
+
+  <div class="weather-main-icon skeleton-icon"></div>
+
+  <div class="condition skeleton-condition"></div>
+  <div class="weather-details">
+      <div class="feelslike-item skeleton-card"></div>
+      <div class="humidity-item skeleton-card"></div>
+      <div class="wind-item skeleton-card"></div>
+      <div class="uv-item skeleton-card"></div>
+  </div>
+`;
+
+  content.append(skeleton);
 }
